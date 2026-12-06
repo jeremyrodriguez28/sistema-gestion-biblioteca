@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar préstamo</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h1 class="card-title mb-4">
+                Registrar préstamo
+            </h1>
+
+            <form th:action="@{/prestamos/guardar}"
+                  th:object="${prestamoDTO}"
+                  method="post">
+
+                <div th:if="${#fields.hasGlobalErrors()}"
+                     class="alert alert-danger">
+
+                    <div th:each="error : ${#fields.globalErrors()}"
+                         th:text="${error}">
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="usuarioId"
+                           class="form-label">
+                        Usuario
+                    </label>
+
+                    <select id="usuarioId"
+                            th:field="*{usuarioId}"
+                            class="form-select">
+
+                        <option value="">
+                            Seleccione un usuario
+                        </option>
+
+                        <option th:each="usuario : ${usuarios}"
+                                th:value="${usuario.id}"
+                                th:text="${usuario.nombreCompleto + ' - ' + usuario.numeroIdentificacion}">
+                        </option>
+
+                    </select>
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('usuarioId')}"
+                         th:errors="*{usuarioId}">
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="libroId"
+                           class="form-label">
+                        Libro
+                    </label>
+
+                    <select id="libroId"
+                            th:field="*{libroId}"
+                            class="form-select">
+
+                        <option value="">
+                            Seleccione un libro
+                        </option>
+
+                        <option th:each="libro : ${libros}"
+                                th:value="${libro.id}"
+                                th:text="${libro.titulo + ' - Disponibles: ' + libro.cantidadDisponible}">
+                        </option>
+
+                    </select>
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('libroId')}"
+                         th:errors="*{libroId}">
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="fechaPrevistaDevolucion"
+                           class="form-label">
+                        Fecha prevista de devolución
+                    </label>
+
+                    <input type="date"
+                           id="fechaPrevistaDevolucion"
+                           th:field="*{fechaPrevistaDevolucion}"
+                           class="form-control">
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('fechaPrevistaDevolucion')}"
+                         th:errors="*{fechaPrevistaDevolucion}">
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Registrar préstamo
+                </button>
+
+                <a th:href="@{/prestamos}"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

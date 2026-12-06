@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de libros</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Gestión de libros</h1>
+
+        <a th:href="@{/libros/nuevo}" class="btn btn-primary">
+            Registrar libro
+        </a>
+    </div>
+
+    <form th:action="@{/libros}" method="get" class="row g-2 mb-4">
+
+        <div class="col-md-8">
+            <input type="text"
+                   name="buscar"
+                   th:value="${buscar}"
+                   class="form-control"
+                   placeholder="Buscar por título o autor">
+        </div>
+
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-secondary">
+                Buscar
+            </button>
+
+            <a th:href="@{/libros}" class="btn btn-outline-secondary">
+                Limpiar
+            </a>
+        </div>
+
+    </form>
+
+    
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-bordered">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Categoría</th>
+                    <th>Año</th>
+                    <th>Disponibles</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="libro : ${libros}">
+                    <td th:text="${libro.id}"></td>
+                    <td th:text="${libro.titulo}"></td>
+                    <td th:text="${libro.autor}"></td>
+                    <td th:text="${libro.categoria}"></td>
+
+                    <td th:text="${libro.anioPublicacion != null ? libro.anioPublicacion : '-'}"></td>
+
+                    <td th:text="${libro.cantidadDisponible}"></td>
+
+                    <td>
+                        <a th:href="@{/libros/editar/{id}(id=${libro.id})}"
+                           class="btn btn-sm btn-warning">
+                            Editar
+                        </a>
+
+                        <form th:action="@{/libros/eliminar/{id}(id=${libro.id})}"
+                              method="post"
+                              class="d-inline">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Desea desactivar este libro?')">
+                                Eliminar
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(libros)}">
+               

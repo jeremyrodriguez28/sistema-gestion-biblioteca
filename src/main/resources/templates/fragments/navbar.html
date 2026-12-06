@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<nav th:fragment="navbar"
+     class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+
+    <div class="container">
+
+        <a class="navbar-brand"
+           th:href="@{/}">
+            Biblioteca
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarBiblioteca"
+                aria-controls="navbarBiblioteca"
+                aria-expanded="false"
+                aria-label="Mostrar navegación">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarBiblioteca">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/}">
+                        Inicio
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/libros}">
+                        Libros
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/usuarios}">
+                        Usuarios
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/prestamos}">
+                        Préstamos
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/devoluciones}">
+                        Devoluciones
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/historial}">
+                        Historial
+                    </a>
+                </li>
+
+            </ul>
+
+            <form th:action="@{/logout}"
+                  method="post"
+                  class="d-flex">
+
+                <button type="submit"
+                        class="btn btn-outline-light btn-sm">
+                    Cerrar sesión
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</nav>
+
+</body>
+</html>

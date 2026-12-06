@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h1 class="mb-4">
+                Crear cuenta de acceso
+            </h1>
+
+            <form th:action="@{/cuentas/guardar}"
+                  th:object="${cuentaDTO}"
+                  method="post">
+
+                <div th:if="${#fields.hasGlobalErrors()}"
+                     class="alert alert-danger">
+
+                    <div th:each="error : ${#fields.globalErrors()}"
+                         th:text="${error}">
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="nombreUsuario"
+                           class="form-label">
+                        Nombre de usuario
+                    </label>
+
+                    <input id="nombreUsuario"
+                           type="text"
+                           th:field="*{nombreUsuario}"
+                           class="form-control"
+                           autocomplete="off">
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('nombreUsuario')}"
+                         th:errors="*{nombreUsuario}">
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="contrasena"
+                           class="form-label">
+                        Contraseña
+                    </label>
+
+                    <input id="contrasena"
+                           type="password"
+                           th:field="*{contrasena}"
+                           class="form-control"
+                           autocomplete="new-password">
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('contrasena')}"
+                         th:errors="*{contrasena}">
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="rol"
+                           class="form-label">
+                        Rol
+                    </label>
+
+                    <select id="rol"
+                            th:field="*{rol}"
+                            class="form-select">
+
+                        <option value="">
+                            Seleccione un rol
+                        </option>
+
+                        <option th:each="rol : ${roles}"
+                                th:value="${rol}"
+                                th:text="${rol}">
+                        </option>
+
+                    </select>
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('rol')}"
+                         th:errors="*{rol}">
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Crear cuenta
+                </button>
+
+                <a th:href="@{/cuentas}"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

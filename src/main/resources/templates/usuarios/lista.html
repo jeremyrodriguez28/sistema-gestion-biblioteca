@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de usuarios</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>    
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Gestión de usuarios</h1>
+
+        <a th:href="@{/usuarios/nuevo}" class="btn btn-primary">
+            Registrar usuario
+        </a>
+    </div>
+
+    <form th:action="@{/usuarios}" method="get" class="row g-2 mb-4">
+
+        <div class="col-md-8">
+            <input type="text"
+                   name="buscar"
+                   th:value="${buscar}"
+                   class="form-control"
+                   placeholder="Buscar por nombre o identificación">
+        </div>
+
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-secondary">
+                Buscar
+            </button>
+
+            <a th:href="@{/usuarios}" class="btn btn-outline-secondary">
+                Limpiar
+            </a>
+        </div>
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-bordered">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre completo</th>
+                    <th>Identificación</th>
+                    <th>Correo electrónico</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="usuario : ${usuarios}">
+                    <td th:text="${usuario.id}"></td>
+                    <td th:text="${usuario.nombreCompleto}"></td>
+                    <td th:text="${usuario.numeroIdentificacion}"></td>
+                    <td th:text="${usuario.correo}"></td>
+                    <td th:text="${usuario.telefono}"></td>
+
+                    <td>
+                        <a th:href="@{/usuarios/editar/{id}(id=${usuario.id})}"
+                           class="btn btn-sm btn-warning">
+                            Editar
+                        </a>
+
+                        <form th:action="@{/usuarios/eliminar/{id}(id=${usuario.id})}"
+                              method="post"
+                              class="d-inline">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Desea desactivar este usuario?')">
+                                Eliminar
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(usuarios)}">
+                    <td colspan="6" class="text-center">
+                        No se encontraron usuarios.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a th:href="@{/libros}" class="btn btn-outline-primary">
+        Ir a libros
+    </a>
+
+</div>
+
+</body>
+</html>

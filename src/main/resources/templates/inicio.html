@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Gestión de Biblioteca</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+
+    <div class="mb-4">
+
+        <h1>Sistema de Gestión de Biblioteca</h1>
+
+        <p class="text-muted">
+            Administración de libros, usuarios, préstamos,
+            devoluciones e historial de transacciones.
+        </p>
+
+    </div>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Libros activos
+                    </h5>
+
+                    <p class="display-6"
+                       th:text="${cantidadLibros}">
+                        0
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Usuarios activos
+                    </h5>
+
+                    <p class="display-6"
+                       th:text="${cantidadUsuarios}">
+                        0
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Préstamos activos
+                    </h5>
+
+                    <p class="display-6 text-warning"
+                       th:text="${prestamosActivos}">
+                        0
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Préstamos devueltos
+                    </h5>
+
+                    <p class="display-6 text-success"
+                       th:text="${prestamosDevueltos}">
+                        0
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="h4 mb-3">
+        Acciones principales
+    </h2>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+
+            <a th:href="@{/libros}"
+               class="btn btn-primary w-100 p-3">
+                Gestión de libros
+            </a>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <a th:href="@{/usuarios}"
+               class="btn btn-primary w-100 p-3">
+                Gestión de usuarios
+            </a>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <a th:href="@{/prestamos/nuevo}"
+               class="btn btn-success w-100 p-3">
+                Registrar préstamo
+            </a>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <a th:href="@{/devoluciones}"
+               class="btn btn-success w-100 p-3">
+                Registrar devolución
+            </a>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <a th:href="@{/historial}"
+               class="btn btn-secondary w-100 p-3">
+                Consultar historial
+            </a>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <a th:href="@{/prestamos}"
+               class="btn btn-secondary w-100 p-3">
+                Consultar préstamos
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
